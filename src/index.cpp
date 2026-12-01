@@ -264,6 +264,13 @@ void Index<T, TagT, LabelT>::save_graph_as_adjacency_list(const std::string &fil
         throw std::runtime_error("Failed to open graph adjacency-list file for writing: " + filename);
     }
 
+    const std::string start_filename = filename + ".start";
+    std::ofstream start_out(start_filename, std::ios::out | std::ios::trunc);
+    if (!start_out)
+    {
+        throw std::runtime_error("Failed to open graph start-point file for writing: " + start_filename);
+    }
+
     const size_t num_nodes = _nd + _num_frozen_pts;
     for (size_t node = 0; node < num_nodes; ++node)
     {
@@ -274,11 +281,18 @@ void Index<T, TagT, LabelT>::save_graph_as_adjacency_list(const std::string &fil
         }
         out << '\n';
     }
+    start_out << _start << '\n';
 
     out.flush();
     if (!out)
     {
         throw std::runtime_error("Failed to write graph adjacency-list file: " + filename);
+    }
+
+    start_out.flush();
+    if (!start_out)
+    {
+        throw std::runtime_error("Failed to write graph start-point file: " + start_filename);
     }
 }
 

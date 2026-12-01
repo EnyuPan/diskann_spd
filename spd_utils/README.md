@@ -2,7 +2,7 @@
 
 ### Example of exporting a graph index for the Sift-small dataset as an adjacency list
 
-Build the project (note the `DPORTABLE` flag is necessary on the infernal cluster):
+Build the project (note the `PORTABLE` flag is necessary on the infernal cluster):
 ```
 mkdir build && cd build && cmake -DCMAKE_BUILD_TYPE=Release -DPORTABLE=ON .. && make -j 
 ```
@@ -15,12 +15,12 @@ cd ..
 ./apps/utils/fvecs_to_bin float data/siftsmall/siftsmall_learn.fvecs data/siftsmall/siftsmall_learn.fbin
 ./apps/utils/fvecs_to_bin float data/siftsmall/siftsmall_query.fvecs data/siftsmall/siftsmall_query.fbin
 ```
-
+<!-- 
 Compute ground truth (should be optional):
 (from the `build` directory)
 ```
 ./apps/utils/compute_groundtruth  --data_type float --dist_fn l2 --base_file data/siftsmall/siftsmall_learn.fbin --query_file  data/siftsmall/siftsmall_query.fbin --gt_file data/siftsmall/siftsmall_query_learn_gt100 --K 100
-```
+``` -->
 
 Build the graph index and export the adjacency list to `graph.txt`:
 ```
@@ -33,10 +33,15 @@ The output file `graph.txt` lists the neighbors of each node after it. For examp
 ```
 The node ids match the order in which they are read from the dataset.
 
+The starting vertex is outputed into a separate file called `graph.txt.start`. For example, with SIFT-small this file contains
+```
+22877
+```
+<!-- 
 Search the index using the query set (optional):
 ```
  ./apps/search_memory_index  --data_type float --dist_fn l2 --index_path_prefix data/siftsmall/index_siftsmall_learn_R32_L50_A1.2 --query_file data/siftsmall/siftsmall_query.fbin  --gt_file data/siftsmall/siftsmall_query_learn_gt100 -K 10 -L 10 20 30 40 50 100 --result_path data/siftsmall/res
-```
+``` -->
 ## Work with example graphs
 Each directory under `example_graphs` contains:
 - A `graph.txt` adjacency list
