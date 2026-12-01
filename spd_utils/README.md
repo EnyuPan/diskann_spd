@@ -45,6 +45,7 @@ Search the index using the query set (optional):
 ## Work with example graphs
 Each directory under `example_graphs` contains:
 - A `graph.txt` adjacency list
+- A `graph.txt.start` file containing the id of the starting index (medoid for Vamana indexes such as the `text_embeddings` example)
 - A `coordinates.csv` file containing vector coordinates
 
 
